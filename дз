@@ -1,0 +1,30 @@
+# Ввод системы счисления
+base = int(input("Система (3,6,7,11): "))
+
+# Ввод чисел и операции
+a = input("Первое число: ")
+b = input("Второе число: ")
+op = input("Операция (+,-,*,/): ")
+
+# Переводим в десятичную систему
+a10 = int(a, base)
+b10 = int(b, base)
+
+# Вычисляем
+if op == '+':
+    res10 = a10 + b10
+elif op == '-':
+    res10 = a10 - b10
+elif op == '*':
+    res10 = a10 * b10
+elif op == '/':
+    res10 = a10 // b10
+
+# Переводим результат обратно
+result = ""
+n = res10
+while n > 0:
+    result = str(n % base) + result
+    n = n // base
+
+print("Результат:", result if result != "" else "0")
